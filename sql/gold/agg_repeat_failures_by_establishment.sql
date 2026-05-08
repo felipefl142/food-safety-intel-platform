@@ -1,7 +1,7 @@
 CREATE OR REPLACE TABLE gold.agg_repeat_failures_by_establishment AS
 WITH base AS (
     SELECT
-        md5(COALESCE(establishment_name_normalized, '') || '|' || COALESCE(address, '')) AS establishment_id,
+        establishment_id,
         establishment_name_normalized,
         address,
         city,

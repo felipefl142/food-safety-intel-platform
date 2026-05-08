@@ -1,7 +1,7 @@
 CREATE OR REPLACE TABLE gold.establishment_repeat_failure_summary AS
 WITH inspection_counts AS (
     SELECT
-        md5(COALESCE(establishment_name_normalized, '') || '|' || COALESCE(address, '')) AS establishment_id,
+        establishment_id,
         COUNT(*) AS total_inspections,
         SUM(CASE WHEN result_normalized = 'fail' THEN 1 ELSE 0 END) AS failed_inspections
     FROM silver.fct_inspection

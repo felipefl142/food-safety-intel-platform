@@ -23,10 +23,18 @@ class ChicagoFoodInspectionsClient:
             headers["X-App-Token"] = self.app_token
         return headers
 
-    def fetch_rows(self, limit: int = 1000, offset: int = 0, where: str | None = None) -> list[dict[str, Any]]:
+    def fetch_rows(
+        self,
+        limit: int = 1000,
+        offset: int = 0,
+        where: str | None = None,
+        order: str | None = None,
+    ) -> list[dict[str, Any]]:
         params: dict[str, Any] = {"$limit": limit, "$offset": offset}
         if where:
             params["$where"] = where
+        if order:
+            params["$order"] = order
 
         response = requests.get(
             self.endpoint,

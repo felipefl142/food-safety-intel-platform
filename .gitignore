@@ -11,6 +11,7 @@ venv/
 
 # Data artifacts
 data/raw/*.parquet
+data/raw/*.manifest.json
 data/bronze/*.parquet
 data/silver/*.parquet
 data/gold/*.parquet

@@ -109,6 +109,25 @@ Date: 2026-05-08
 **Verification:**
 - aggregate queries return results from sample data
 
+### Task 8a: Add structured violation bridge model
+**Objective:** Split raw violation text into inspection-level child rows with starter theme labels.
+
+**Files:**
+- Create: `sql/silver/bridge_inspection_violation.sql`
+
+**Verification:**
+- warehouse build produces parsed violation rows for inspections with violation text
+
+### Task 8b: Add repeat-failure establishment marts
+**Objective:** Publish establishment-level repeat-failure monitoring tables.
+
+**Files:**
+- Create: `sql/gold/agg_repeat_failures_by_establishment.sql`
+- Create: `sql/gold/establishment_repeat_failure_summary.sql`
+
+**Verification:**
+- warehouse build produces establishment-level repeat-failure summaries
+
 ### Task 9: Create warehouse build helper
 **Objective:** Apply SQL models in order and materialize the DuckDB warehouse.
 

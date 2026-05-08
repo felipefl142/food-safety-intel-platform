@@ -57,6 +57,8 @@ Primary models:
 - `dim_establishment`
 - `bridge_inspection_violation`
 
+`bridge_inspection_violation` is the first structured layer derived from the raw `violations` text. It splits the pipe-delimited violation narrative into inspection-level child rows and assigns lightweight theme and severity hints for downstream analysis.
+
 ### Gold
 Purpose:
 - publish monitoring marts and KPI aggregates
@@ -67,6 +69,8 @@ Primary models:
 - `fct_food_safety_monitoring`
 - `agg_food_safety_geo_daily`
 - `agg_food_safety_facility_type_daily`
+- `agg_repeat_failures_by_establishment`
+- `establishment_repeat_failure_summary`
 - `agg_violation_themes`
 - `establishment_risk_score`
 

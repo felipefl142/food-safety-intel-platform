@@ -14,8 +14,11 @@ MODEL_ORDER = [
     "sql/bronze/bronze_food_inspections_raw.sql",
     "sql/silver/fct_inspection.sql",
     "sql/silver/dim_establishment.sql",
+    "sql/silver/bridge_inspection_violation.sql",
     "sql/gold/agg_food_safety_facility_type_daily.sql",
     "sql/gold/agg_food_safety_geo_daily.sql",
+    "sql/gold/agg_repeat_failures_by_establishment.sql",
+    "sql/gold/establishment_repeat_failure_summary.sql",
 ]
 
 

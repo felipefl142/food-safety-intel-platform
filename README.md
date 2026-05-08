@@ -102,15 +102,20 @@ Included in this scaffold:
 
 Not built yet:
 - mature data validation suite
-- full violation parsing logic
 - geocoding / map layer
 - baseline predictive model
 - production scheduling
+
+Now included beyond the first scaffold:
+- starter `bridge_inspection_violation` parsing model
+- repeat-failure establishment marts for monitoring and ranking
 
 ## Core deliverables planned
 - reproducible raw pull from API
 - bronze/silver/gold transformations
 - inspection-level and aggregate marts
+- structured violation parsing layer
+- repeat-failure establishment monitoring marts
 - exploratory + modeling notebooks
 - dashboard views for failures, hotspots, and repeated-risk patterns
 

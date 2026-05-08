@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data artifacts
+data/raw/*.parquet
+data/bronze/*.parquet
+data/silver/*.parquet
+data/gold/*.parquet
+data/warehouse/*.duckdb
+data/logs/*.log
+
+# Notebook + OS noise
+.ipynb_checkpoints/
+.DS_Store
+
+# Local app artifacts
+.streamlit/

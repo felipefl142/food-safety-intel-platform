@@ -1,0 +1,139 @@
+Metadata-Version: 2.4
+Name: food-safety-intel-platform
+Version: 0.1.0
+Summary: Local-first Chicago food inspections analytics project with DuckDB and Parquet.
+Author: Felipe Lima
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: duckdb>=1.2.2
+Requires-Dist: pandas>=2.2.3
+Requires-Dist: pyarrow>=20.0.0
+Requires-Dist: requests>=2.32.3
+Requires-Dist: python-dotenv>=1.0.1
+Requires-Dist: streamlit>=1.45.1
+Provides-Extra: dev
+Requires-Dist: pytest>=8.3.5; extra == "dev"
+Requires-Dist: ruff>=0.11.8; extra == "dev"
+
+# Food Safety Intel Platform
+
+A local-first data project built on the **City of Chicago Food Inspections** open dataset. The goal is to ingest raw inspection events, structure them into bronze / silver / gold analytical layers, extract signal from violation text, and expose risk-oriented insights through reproducible analytics and a lightweight dashboard.
+
+## Date
+2026-05-08
+
+## What this project does
+- pulls raw inspection records from the Chicago open data API
+- stores raw extracts in Parquet
+- loads curated tables into DuckDB
+- prepares analytical marts for food-safety monitoring
+- supports risk scoring, repeat-failure analysis, and hotspot dashboards
+
+## Why this project
+This project intentionally avoids overlap with the main public themes already on your GitHub: energy forecasting, churn, credit risk, fraud, taxi fare prediction, retail demand forecasting, and Formula 1 analytics.
+
+Instead, it showcases:
+- public-sector analytics
+- operational monitoring
+- geospatial segmentation
+- text mining of inspection violations
+- local-first analytical engineering
+
+## Dataset
+- **Source:** City of Chicago open data
+- **Dataset:** Food Inspections (`4ijn-s7e5`)
+- **Coverage:** 2010 to present
+- **API style:** Socrata endpoint
+
+## Repository layout
+```
+food-safety-intel-platform/
+├── app/                         # Streamlit dashboard skeleton
+├── data/                        # local-first raw/bronze/silver/gold/warehouse folders
+├── docs/                        # specs, architecture, plan, Kanban pipeline
+├── scripts/                     # thin CLI entrypoints
+├── sql/                         # DuckDB SQL models
+├── src/food_safety_intel/
+│   ├── config.py
+│   ├── io/chicago_api.py
+│   ├── pipelines/ingest_food_inspections.py
+│   └── transforms/warehouse.py
+└── tests/
+```
+
+## Original multi-agent pipeline
+This repo follows the original data-project specialist flow you chose earlier:
+
+```text
+dataanalyst -> dataengineer -> datascientist -> bi -> reviewer
+```
+
+Role mapping:
+- `dataanalyst`: KPI framing, reporting grain, business rules
+- `dataengineer`: ingestion, schemas, bronze/silver/gold pipeline
+- `datascientist`: EDA, features, baseline models, text/risk analysis
+- `bi`: dashboard and stakeholder-facing reporting views
+- `reviewer`: quality gate across metrics, leakage, clarity, and usefulness
+
+## Quick start
+### 1. Create a virtual environment
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+### 2. Install dependencies
+```bash
+pip install -e '.[dev]'
+```
+
+### 3. Configure environment
+```bash
+cp .env.example .env
+```
+
+### 4. Run the raw ingest
+```bash
+python scripts/run_ingest.py --limit 5000
+```
+
+### 5. Build the DuckDB warehouse
+```bash
+python scripts/build_warehouse.py
+```
+
+### 6. Launch the Streamlit skeleton
+```bash
+streamlit run app/streamlit_app.py
+```
+
+## Current scaffold status
+Included in this scaffold:
+- project structure
+- raw ingest pipeline skeleton
+- DuckDB warehouse build skeleton
+- starter SQL models
+- Streamlit dashboard placeholder
+- architecture and implementation-plan docs
+- Kanban pipeline doc for profile-based execution
+
+Not built yet:
+- mature data validation suite
+- full violation parsing logic
+- geocoding / map layer
+- baseline predictive model
+- production scheduling
+
+## Core deliverables planned
+- reproducible raw pull from API
+- bronze/silver/gold transformations
+- inspection-level and aggregate marts
+- exploratory + modeling notebooks
+- dashboard views for failures, hotspots, and repeated-risk patterns
+
+## Documentation
+- `docs/project-spec.md`
+- `docs/architecture.md`
+- `docs/implementation-plan.md`
+- `docs/kanban-pipeline.md`
+- `docs/next-data-projects.md`

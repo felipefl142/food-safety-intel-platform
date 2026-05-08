@@ -1,0 +1,14 @@
+README.md
+pyproject.toml
+src/food_safety_intel/__init__.py
+src/food_safety_intel/config.py
+src/food_safety_intel/io/chicago_api.py
+src/food_safety_intel/pipelines/ingest_food_inspections.py
+src/food_safety_intel/transforms/warehouse.py
+src/food_safety_intel_platform.egg-info/PKG-INFO
+src/food_safety_intel_platform.egg-info/SOURCES.txt
+src/food_safety_intel_platform.egg-info/dependency_links.txt
+src/food_safety_intel_platform.egg-info/requires.txt
+src/food_safety_intel_platform.egg-info/top_level.txt
+tests/test_chicago_api.py
+tests/test_config.py

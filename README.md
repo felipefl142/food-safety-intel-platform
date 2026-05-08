@@ -80,6 +80,15 @@ cp .env.example .env
 python scripts/run_ingest.py --limit 5000
 ```
 
+For reproducible snapshots, pin the extraction query and ingestion timestamp:
+```bash
+python scripts/run_ingest.py \
+  --limit 5000 \
+  --order "inspection_date DESC, inspection_id DESC" \
+  --ingested-at "2026-05-08T00:00:00+00:00"
+```
+This writes both the Parquet snapshot and a sidecar manifest at `data/raw/food_inspections_raw.manifest.json` with row count, query parameters, and SHA256 hashes.
+
 ### 5. Build the DuckDB warehouse
 ```bash
 python scripts/build_warehouse.py
@@ -98,6 +107,7 @@ Included in this scaffold:
 - starter SQL models
 - Streamlit dashboard placeholder
 - architecture and implementation-plan docs
+- KPI contract and reporting-grain doc
 - Kanban pipeline doc for profile-based execution
 
 Not built yet:
@@ -125,3 +135,5 @@ Now included beyond the first scaffold:
 - `docs/implementation-plan.md`
 - `docs/kanban-pipeline.md`
 - `docs/next-data-projects.md`
+- `notebooks/README.md`
+- `notebooks/eda_starter.py`
